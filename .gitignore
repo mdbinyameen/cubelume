@@ -7,3 +7,4 @@ local.properties
 signing.properties
 .idea/
 .DS_Store
+store/*.mp4

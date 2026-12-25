@@ -581,7 +581,7 @@ function body() {
         .map((a, i) => btn(a.name, "login", i))
         .join(
           "",
-        )}${token ? btn("Go offline", "leave") : '<h3>New trainer</h3><input class="input" maxlength="16" id="trainer" placeholder="Trainer name">' + btn("Create offline", "create") + btn("Join online", "join")}<p>Online and offline collections are separate. Anyone using this browser can access these profiles.</p>`;
+        )}${token ? btn("Go offline", "leave") : '<h3>New trainer</h3><input class="input" maxlength="16" id="trainer" placeholder="Trainer name">' + btn("Create offline", "create") + btn("Join online", "join")}<p>Online and offline collections are separate. Anyone using this browser can access these profiles.</p><p><a href="https://mdbinyameen.github.io/cubelume/">Privacy policy</a></p>`;
     case "shop":
       return shop();
     case "cpu": {
