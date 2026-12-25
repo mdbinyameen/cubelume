@@ -2,33 +2,47 @@
 
 **App name:** Cubelume Arena
 
-**Short description:** Collect, evolve and build voxel creatures, then battle the CPU. Plays offline.
+**Short description:** Collect, evolve and build voxel creatures in an offline turn-based battle game.
 
 **Full description:**
 
-Build a team of cube creatures and take them into the arena.
+Collect cube creatures, train your team and win animated turn-based battles. Cubelume Arena is an offline creature collecting game with 1,025 original voxel creatures across ten elements.
 
-Cubelume Arena is an offline creature game with 1,025 original voxel creatures across ten elements. Win battles, answer quizzes and complete quests to grow your collection.
-
-BATTLE
-• Fight the CPU in animated turn-based battles
+⚔️ TURN-BASED BATTLES
+• Fight the CPU in animated arena battles
 • Choose between Strike, Skill, Guard and Burst
-• Use element matchups to gain the advantage
-• Climb the Sky Tower one floor at a time
+• Use element matchups to hit harder
+• Turn on Auto when you want to sit back and watch
 
-TRAIN
+🗼 SKY TOWER
+• Climb one floor at a time against tougher opponents
+• Beat a boss on every fifth floor to win a Gold card
+
+🧬 TRAIN AND EVOLVE
 • Level up your creatures by battling
-• Learn new skills in the Skill Dojo
-• Evolve creatures into stronger forms
+• Learn new moves in the Skill Dojo
+• Evolve creatures into bigger, stronger forms
 
-CREATE
-• Choose parts, colors, elements and skills
-• Paint your creature block by block
-• Get a score out of 100 from the CPU judge
-• Battle with your creation or trade it with the CPU
+🎨 CREATURE MAKER
+• Build your own monster from parts, colors and elements
+• Paint it block by block in pixel style
+• Add skills and get a score out of 100 from the CPU judge
+• Take your creation into battle
 
-COLLECT
+🃏 COLLECT AND TRADE
 • Fill your index with Classic, Gold and Premium cards
-• Finish daily quests and check in for points
+• Trade cards and your own creations with the CPU
+• Search and filter the whole collection
 
-No ads. No in-app purchases. No account. Your progress stays on your device.
+🧠 QUIZZES AND DAILY QUESTS
+• Answer creature quizzes to earn points
+• Finish daily quests and check in every day
+• Spend points on new cards in the shop
+
+📴 PLAY ANYWHERE
+• Works offline, with no Wi-Fi needed
+• No ads, no in-app purchases and no account
+• Light and dark themes
+• Your progress stays on your device
+
+Build your team, find your favorite element and see how high you can climb.
