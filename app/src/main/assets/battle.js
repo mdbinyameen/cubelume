@@ -143,7 +143,7 @@ function battleScene(canvas, sides, me = 0, onEvent = () => {}) {
     c.translate(x + a.dx, y);
     c.fillStyle = "#0000004d";
     c.beginPath();
-    c.ellipse(0, 0, s * 0.36 * (1 + a.dy / 500), s * 0.09, 0, 0, 7);
+    c.ellipse(0, 0, s * 0.36 * Math.max(0.1, 1 + a.dy / 500), s * 0.09, 0, 0, 7);
     c.fill();
     if (a.aura) {
       c.strokeStyle = tint(a.aura);
