@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+// Signing details stay outside the repository. Without them the release bundle is unsigned.
+def signing = new Properties()
+def signingFile = file(System.getenv('CUBELUME_SIGNING') ?: "${System.getProperty('user.home')}/.cubelume-signing/signing.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace 'com.bmtechstudios.cubelume'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.bmtechstudios.cubelume'
+        minSdk 26
+        targetSdk 36
+        versionCode((System.getenv('VERSION_CODE') ?: '1').toInteger())
+        versionName "1.0.${versionCode - 1}"
+    }
+    signingConfigs {
+        upload {
+            if (signing.storeFile) {
+                storeFile file(signing.storeFile)
+                storePassword signing.password
+                keyAlias signing.alias
+                keyPassword signing.password
+            }
+        }
+    }
+    buildTypes {
+        release { if (signing.storeFile) signingConfig signingConfigs.upload }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }

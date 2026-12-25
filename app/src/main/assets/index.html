@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6f1e6" />
+    <meta
+      name="description"
+      content="Collect, build and battle original voxel creatures."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cubelume" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Cubelume Arena</title>
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("typefolio.theme") === '"dark"'
+            ? "dark"
+            : "light";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="creatures.js"></script>
+    <script defer src="rules.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="battle.js"></script>
+    <script defer src="workshop.js"></script>
+    <script defer src="arena.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button id="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+        <button id="home" class="word">Cubelume <em>Arena</em></button>
+        <div id="find" role="search">
+          <div id="lookup">
+            <input id="term" type="search" placeholder="Search" aria-label="Find a card" aria-controls="suggest" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+            <div id="suggest" aria-live="polite"></div>
+          </div>
+        </div>
+        <button id="theme" aria-label="Dark theme" aria-pressed="false"></button
+        ><button id="games">Arena</button>
+        <button hidden id="random"></button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <nav id="quick" aria-label="Game navigation"></nav>
+    </div>
+    <dialog id="drawer">
+      <button id="dismiss" aria-label="Close menu">×</button>
+      <h2>Cubelume Arena</h2>
+      <button data-route="deck">Card deck</button
+      ><button data-route="mine">My index</button
+      ><button data-route="fav">Favourites</button
+      ><button data-route="index">Full index</button
+      ><button data-route="play">Play</button
+      ><button data-route="random">Random creature</button>
+    </dialog>
+    <dialog id="sheet">
+      <div class="sheet-top">
+        <span class="sheet-handle"></span
+        ><button
+          class="icon-button close-sheet"
+          id="closeSheet"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <div id="sheetContent"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript>This app requires JavaScript.</noscript>
+  </body>
+</html>

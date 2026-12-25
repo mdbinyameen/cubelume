@@ -1,0 +1,66 @@
+name: Test and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: node tests/rules.cjs
+      - run: node tests/smoke-test.cjs
+      - run: ./gradlew --no-daemon assembleDebug
+  release:
+    # Set the repository variable PLAY_RELEASE to "on" once the app exists in Play Console.
+    if: github.event_name == 'push' && vars.PLAY_RELEASE == 'on'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build signed bundle
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CUBELUME_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.CUBELUME_KEY_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KEYSTORE_BASE64" && test -n "$KEY_PASSWORD"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+          printf 'storeFile=%s\nalias=cubelume-upload\npassword=%s\n' "$RUNNER_TEMP/upload.p12" "$KEY_PASSWORD" > "$RUNNER_TEMP/signing.properties"
+          # Version code 1 was uploaded by hand.
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          CUBELUME_SIGNING="$RUNNER_TEMP/signing.properties" ./gradlew --no-daemon bundleRelease
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q 'jar verified'
+      - uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.bmtechstudios.cubelume
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: ${{ vars.PLAY_STATUS || 'draft' }}
+      - name: Remove signing files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.p12" "$RUNNER_TEMP/signing.properties"
